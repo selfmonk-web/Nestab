@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nestab</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="logo-row">
+      <div class="logo-icon" aria-hidden="true">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="1" y="1" width="5.5" height="5.5" rx="1.5" fill="currentColor" opacity="0.9"/>
+          <rect x="7.5" y="1" width="5.5" height="5.5" rx="1.5" fill="currentColor" opacity="0.6"/>
+          <rect x="1" y="7.5" width="5.5" height="5.5" rx="1.5" fill="currentColor" opacity="0.6"/>
+          <rect x="7.5" y="7.5" width="5.5" height="5.5" rx="1.5" fill="currentColor" opacity="0.35"/>
+        </svg>
+      </div>
+      <span class="logo-name">Nest<span>ab</span></span>
+    </div>
+    <div class="header-actions">
+      <button class="icon-btn" id="btn-settings" title="Settings" aria-label="Settings">
+        <svg width="15" height="15" viewBox="0 0 15 15" fill="none"><path d="M7.5 9.5a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z" stroke="currentColor" stroke-width="1.2"/><path d="M12.1 9a1 1 0 0 0 .2 1.1l.04.04a1.2 1.2 0 0 1-1.7 1.7l-.04-.04a1 1 0 0 0-1.1-.2 1 1 0 0 0-.6.9V13a1.2 1.2 0 0 1-2.4 0v-.06a1 1 0 0 0-.65-.9 1 1 0 0 0-1.1.2l-.04.04a1.2 1.2 0 0 1-1.7-1.7l.04-.04A1 1 0 0 0 3.1 9a1 1 0 0 0-.92-.6H2a1.2 1.2 0 0 1 0-2.4h.06a1 1 0 0 0 .9-.65 1 1 0 0 0-.2-1.1l-.04-.04a1.2 1.2 0 0 1 1.7-1.7l.04.04a1 1 0 0 0 1.1.2h.05A1 1 0 0 0 6.2 2V2a1.2 1.2 0 0 1 2.4 0v.06a1 1 0 0 0 .6.92 1 1 0 0 0 1.1-.2l.04-.04a1.2 1.2 0 0 1 1.7 1.7l-.04.04a1 1 0 0 0-.2 1.1v.05a1 1 0 0 0 .92.6H13a1.2 1.2 0 0 1 0 2.4h-.06a1 1 0 0 0-.9.6Z" stroke="currentColor" stroke-width="1.2"/></svg>
+      </button>
+      <button class="save-btn" id="btn-save-open" aria-label="Save current session">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 1v10M1 6h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        Save
+      </button>
+    </div>
+  </header>
+
+  <!-- SAVE FORM (inline, hidden by default) -->
+  <div class="save-form" id="save-form" aria-hidden="true">
+    <div class="save-form-inner">
+      <div class="emoji-name-row">
+        <button class="emoji-picker-btn" id="emoji-btn" title="Choose emoji" aria-label="Choose emoji">📁</button>
+        <input class="save-input" id="save-input" type="text" placeholder="Workspace name…" maxlength="48" autocomplete="off" />
+      </div>
+      <div class="emoji-grid" id="emoji-grid" aria-hidden="true">
+        <button class="emoji-opt" data-emoji="📁">📁</button>
+        <button class="emoji-opt" data-emoji="🚀">🚀</button>
+        <button class="emoji-opt" data-emoji="💼">💼</button>
+        <button class="emoji-opt" data-emoji="📚">📚</button>
+        <button class="emoji-opt" data-emoji="🎨">🎨</button>
+        <button class="emoji-opt" data-emoji="🔬">🔬</button>
+        <button class="emoji-opt" data-emoji="💡">💡</button>
+        <button class="emoji-opt" data-emoji="🎯">🎯</button>
+        <button class="emoji-opt" data-emoji="🛠">🛠</button>
+        <button class="emoji-opt" data-emoji="🌍">🌍</button>
+        <button class="emoji-opt" data-emoji="🎵">🎵</button>
+        <button class="emoji-opt" data-emoji="⭐">⭐</button>
+      </div>
+      <div class="save-form-actions">
+        <button class="btn-ghost" id="btn-save-cancel">Cancel</button>
+        <button class="btn-primary" id="btn-save-confirm">
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6.5l3 3 5-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Save workspace
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SEARCH -->
+  <div class="search-row">
+    <div class="search-wrap">
+      <svg class="search-icon" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><circle cx="6" cy="6" r="4.5" stroke="currentColor" stroke-width="1.3"/><path d="M9.5 9.5L12 12" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+      <input class="search-input" id="search-input" type="text" placeholder="Search workspaces…" autocomplete="off" aria-label="Search workspaces" />
+      <button class="search-clear" id="search-clear" aria-label="Clear search" style="display:none">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 2l8 8M10 2l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- SMART BANNER -->
+  <div class="smart-banner" id="smart-banner" style="display:none" role="status">
+    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M7 1.5L8.8 5.2l4.2.6-3 2.9.7 4.1L7 10.8l-3.7 2 .7-4.1-3-2.9 4.2-.6L7 1.5Z" fill="currentColor" stroke="currentColor" stroke-width="0.5" stroke-linejoin="round"/></svg>
+    <span id="smart-banner-text">You have many tabs open — save them?</span>
+    <button class="banner-btn" id="smart-banner-save">Save now</button>
+    <button class="banner-dismiss" id="smart-banner-dismiss" aria-label="Dismiss">
+      <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M1 1l8 8M9 1l-8 8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+
+  <!-- CRASH RECOVERY BANNER -->
+  <div class="recovery-banner" id="recovery-banner" style="display:none" role="alert">
+    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.2"/><path d="M7 4.5v3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="7" cy="9.5" r="0.7" fill="currentColor"/></svg>
+    <span id="recovery-text">Lost tabs? Recover your last session.</span>
+    <button class="banner-btn" id="recovery-confirm">Recover</button>
+    <button class="banner-dismiss" id="recovery-dismiss" aria-label="Dismiss">
+      <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M1 1l8 8M9 1l-8 8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+
+  <!-- SESSION LIST -->
+  <main class="sessions-container" id="sessions-container">
+
+    <!-- EMPTY STATE -->
+    <div class="empty-state" id="empty-state" style="display:none">
+      <div class="empty-illustration" aria-hidden="true">
+        <svg width="64" height="48" viewBox="0 0 64 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="4" y="10" width="56" height="34" rx="4" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 2"/>
+          <rect x="4" y="10" width="56" height="8" rx="4" stroke="currentColor" stroke-width="1.5"/>
+          <circle cx="9" cy="14" r="1.5" fill="currentColor" opacity="0.4"/>
+          <circle cx="14" cy="14" r="1.5" fill="currentColor" opacity="0.4"/>
+          <circle cx="19" cy="14" r="1.5" fill="currentColor" opacity="0.4"/>
+          <path d="M32 28v-6M29 25l3-3 3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.5"/>
+        </svg>
+      </div>
+      <p class="empty-title">No workspaces saved yet</p>
+      <p class="empty-sub">Press <strong>Save</strong> above to capture your open tabs as a workspace.</p>
+    </div>
+
+    <!-- NO RESULTS -->
+    <div class="no-results" id="no-results" style="display:none">
+      <p class="empty-title">No results found</p>
+      <p class="empty-sub">Try a different name or domain.</p>
+    </div>
+
+    <!-- PINNED SECTION -->
+    <div id="pinned-section" style="display:none">
+      <div class="section-label">Pinned</div>
+      <div class="sessions-list" id="pinned-list"></div>
+    </div>
+
+    <!-- RECENT SECTION -->
+    <div id="recent-section" style="display:none">
+      <div class="section-label">Recent</div>
+      <div class="sessions-list" id="recent-list"></div>
+    </div>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <span class="tabs-count" id="tabs-count">
+      <svg width="13" height="13" viewBox="0 0 13 13" fill="none" aria-hidden="true"><rect x="1" y="3" width="11" height="8" rx="1.5" stroke="currentColor" stroke-width="1.2"/><path d="M1 6h11" stroke="currentColor" stroke-width="1.2"/><path d="M4 3V2a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v1" stroke="currentColor" stroke-width="1.2"/></svg>
+      <span id="tabs-count-num">—</span> tabs open
+    </span>
+    <a class="coffee-btn" href="https://buymeacoffee.com/NightIntel" target="_blank" rel="noopener noreferrer" title="Support Nestab">
+      ☕ Buy me a coffee
+    </a>
+  </footer>
+
+  <!-- RESTORE MODE TOOLTIP -->
+  <div class="restore-tooltip" id="restore-tooltip" style="display:none" role="dialog" aria-modal="true" aria-label="Restore mode">
+    <button class="restore-opt" id="restore-new-window">
+      <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><rect x="1.5" y="3.5" width="8" height="6" rx="1.2" stroke="currentColor" stroke-width="1.2"/><path d="M4 1.5h7a1 1 0 0 1 1 1v6" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+      New window
+    </button>
+    <button class="restore-opt" id="restore-replace">
+      <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M2 6.5h9M7.5 3l3 3.5-3 3.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Replace tabs
+    </button>
+  </div>
+  <div class="tooltip-backdrop" id="tooltip-backdrop" style="display:none"></div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

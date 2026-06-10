@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nestab — Settings</title>
+  <link rel="stylesheet" href="settings.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="page-header">
+      <div class="logo-row">
+        <div class="logo-icon" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+            <rect x="1" y="1" width="5.5" height="5.5" rx="1.5" fill="currentColor" opacity="0.9"/>
+            <rect x="7.5" y="1" width="5.5" height="5.5" rx="1.5" fill="currentColor" opacity="0.6"/>
+            <rect x="1" y="7.5" width="5.5" height="5.5" rx="1.5" fill="currentColor" opacity="0.6"/>
+            <rect x="7.5" y="7.5" width="5.5" height="5.5" rx="1.5" fill="currentColor" opacity="0.35"/>
+          </svg>
+        </div>
+        <span class="logo-name">Nest<span>ab</span></span>
+        <span class="logo-sub">Settings</span>
+      </div>
+    </header>
+
+    <main class="settings-main">
+
+      <!-- RESTORE -->
+      <section class="section">
+        <h2 class="section-title">Restore workspace</h2>
+        <div class="radio-group" role="radiogroup" aria-label="Restore mode">
+          <label class="radio-option">
+            <input type="radio" name="restoreMode" value="new_window" />
+            <div class="radio-content">
+              <span class="radio-label">Open in new window</span>
+              <span class="radio-sub">Your current tabs stay untouched</span>
+            </div>
+          </label>
+          <label class="radio-option">
+            <input type="radio" name="restoreMode" value="replace" />
+            <div class="radio-content">
+              <span class="radio-label">Replace current tabs</span>
+              <span class="radio-sub">Tabs in the active window are replaced</span>
+            </div>
+          </label>
+          <label class="radio-option">
+            <input type="radio" name="restoreMode" value="ask" />
+            <div class="radio-content">
+              <span class="radio-label">Ask every time</span>
+              <span class="radio-sub">A menu appears when you click Restore</span>
+            </div>
+          </label>
+        </div>
+      </section>
+
+      <!-- AUTO-SAVE -->
+      <section class="section">
+        <h2 class="section-title">Auto-save</h2>
+        <div class="toggle-row">
+          <div>
+            <p class="toggle-label">Save automatically</p>
+            <p class="toggle-sub">Creates an "Auto-save" session periodically</p>
+          </div>
+          <label class="toggle" aria-label="Auto-save">
+            <input type="checkbox" id="autoSave" />
+            <span class="toggle-track"></span>
+          </label>
+        </div>
+        <div class="indent-row" id="autoSaveIntervalRow">
+          <label class="field-label" for="autoSaveInterval">Every</label>
+          <select class="select" id="autoSaveInterval">
+            <option value="15">15 minutes</option>
+            <option value="30" selected>30 minutes</option>
+            <option value="60">1 hour</option>
+          </select>
+        </div>
+      </section>
+
+      <!-- SYNC -->
+      <section class="section">
+        <h2 class="section-title">Sync</h2>
+        <div class="toggle-row">
+          <div>
+            <p class="toggle-label">Sync across devices</p>
+            <p class="toggle-sub">Use your Chrome account to sync workspaces</p>
+          </div>
+          <label class="toggle" aria-label="Sync">
+            <input type="checkbox" id="syncEnabled" />
+            <span class="toggle-track"></span>
+          </label>
+        </div>
+        <div class="info-pill" id="sync-warning" style="display:none">
+          <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><circle cx="6.5" cy="6.5" r="5" stroke="currentColor" stroke-width="1.2"/><path d="M6.5 4v3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><circle cx="6.5" cy="9" r="0.6" fill="currentColor"/></svg>
+          Sync has a 100KB limit. With many workspaces, consider manual backups.
+        </div>
+      </section>
+
+      <!-- BACKUP -->
+      <section class="section">
+        <h2 class="section-title">Backup</h2>
+        <div class="btn-row">
+          <button class="btn-outline" id="btn-export">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 2v7M4 6l3 3 3-3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 10v1.5A0.5 0.5 0 0 0 2.5 12h9a0.5 0.5 0 0 0 0.5-0.5V10" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+            Export workspaces
+          </button>
+          <button class="btn-outline" id="btn-import">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 9V2M4 5l3-3 3 3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 10v1.5A0.5 0.5 0 0 0 2.5 12h9a0.5 0.5 0 0 0 0.5-0.5V10" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+            Import workspaces
+          </button>
+          <input type="file" id="import-file" accept=".json" style="display:none" />
+        </div>
+        <p class="import-status" id="import-status"></p>
+      </section>
+
+      <!-- THEME -->
+      <section class="section">
+        <h2 class="section-title">Theme</h2>
+        <div class="radio-group" role="radiogroup" aria-label="Theme">
+          <label class="radio-option">
+            <input type="radio" name="theme" value="system" />
+            <div class="radio-content">
+              <span class="radio-label">System</span>
+              <span class="radio-sub">Follows your OS appearance setting</span>
+            </div>
+          </label>
+          <label class="radio-option">
+            <input type="radio" name="theme" value="light" />
+            <div class="radio-content">
+              <span class="radio-label">Light</span>
+            </div>
+          </label>
+          <label class="radio-option">
+            <input type="radio" name="theme" value="dark" />
+            <div class="radio-content">
+              <span class="radio-label">Dark</span>
+            </div>
+          </label>
+        </div>
+      </section>
+
+      <!-- DATA -->
+      <section class="section">
+        <h2 class="section-title">Data</h2>
+        <div class="data-row" id="data-info">
+          <span class="data-stat" id="sessions-count">— workspaces saved</span>
+          <span class="data-sep">·</span>
+          <span class="data-stat" id="storage-size">— KB used</span>
+        </div>
+        <button class="btn-danger" id="btn-delete-all">
+          <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M2 3.5h9M4.5 3.5V2.5h4v1M5 3.5l.5 7M8 3.5l-.5 7" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+          Delete all workspaces
+        </button>
+        <p class="delete-confirm" id="delete-confirm" style="display:none">
+          Are you sure? <button class="link-danger" id="btn-delete-confirm">Yes, delete all</button> · <button class="link-muted" id="btn-delete-cancel">Cancel</button>
+        </p>
+      </section>
+
+      <!-- INFO -->
+      <section class="section section-info">
+        <div class="info-row">
+          <span class="info-label">Version</span>
+          <span class="info-value" id="ext-version">1.2.0</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">Support Nestab</span>
+          <a class="coffee-link" href="https://buymeacoffee.com/NightIntel" target="_blank" rel="noopener noreferrer">☕ Buy me a coffee</a>
+        </div>
+      </section>
+
+    </main>
+  </div>
+  <script src="settings.js"></script>
+</body>
+</html>
